@@ -173,13 +173,13 @@ excel-data-quality-framework/
 │
 ├── data/
 │   └── raw_ecommerce_sample.csv
-│   └── cleaned_ecommerce_sample.csv
+│   └── Cleaned_Data - sample.xlsx
 │
 ├── excel/
-│   └── excel_cleaning_sample.xlsx
+│   └── excel_cleaning_sample.xlsb
 │
 ├── powerbi/
-│   └── Ecommerce_Sales_Dashboard.pbix
+│   └── project_01_sales_dashboard.pbix
 │
 ├── images/
 │   ├── project-workflow.png
@@ -191,7 +191,11 @@ excel-data-quality-framework/
 │
 └── README.md
 ```
-
+- excel_cleaning_sample.xlsb: The Excel workbook containing the cleaning and validation process.
+- raw_ecommerce_data - sample.csv: The raw sample data.
+- Cleaned_Data - sample.xlsx: The cleaned output.
+- project_01_sales_dashboard.pbix: The Power BI dashboard.
+  
 ---
 
 ## Power BI Dashboard
