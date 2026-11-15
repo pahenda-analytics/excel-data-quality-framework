@@ -172,7 +172,7 @@ The validation process confirmed that the dataset was suitable for downstream an
 excel-data-quality-framework/
 │
 ├── data/
-│   └── raw_ecommerce_sample.csv
+│   └── raw_ecommerce_data - sample.csv
 │   └── Cleaned_Data - sample.xlsx
 │
 ├── excel/
