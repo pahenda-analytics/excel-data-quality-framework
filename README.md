@@ -1,4 +1,3 @@
-
 # Excel Data Quality Framework
 
 ![Project Workflow](images/project-workflow.png)
@@ -7,7 +6,7 @@
 
 This project demonstrates an end-to-end Excel-based data quality framework for cleaning, validating and preparing retail transaction data for business intelligence reporting. Using Microsoft Excel and Power Query, a raw e-commerce dataset was profiled, transformed and validated through a structured audit process before being exported to Power BI for visualisation.
 
-Rather than simply cleaning the data, the project focuses on understanding the business context behind data quality issues, preserving legitimate transactions and verifying that key business metrics remain unchanged after transformation. The resulting framework provides a reusable template for future Excel ETL and data validation projects.
+Rather than simply cleaning the data, the project focuses on understanding the business context behind data quality issues, preserving legitimate transactions and verifying that key business metrics remain consistent after transformation. The resulting framework provides a reusable template for future Excel ETL and data validation projects.
 
 ---
 
@@ -29,7 +28,9 @@ The objectives of this project were to:
 
 **Dataset:** E-Commerce Sales, Customer & Churn (2009–2011)
 
-The dataset contains approximately **743,000 retail transaction records** between 2009 and 2011 together with customer demographics, product information and profitability measures.
+The dataset contains approximately **743,000 retail transaction records** between 2009 and 2011, together with customer demographics, product information and profitability measures.
+
+This is a synthetic dataset designed to simulate retail e-commerce activity; it does not represent the actual trading records of a specific retailer.
 
 ### Key fields
 
@@ -62,9 +63,9 @@ Before applying any transformations, the dataset was profiled to assess:
 - Product completeness
 - Revenue integrity
 - Profit integrity
-- Return transactions
+- Credit-note and negative-value transactions
 
-A reusable audit framework was developed to compare raw and cleaned datasets and verify that business metrics remained consistent after transformation.
+A reusable audit framework was developed to compare raw and cleaned datasets and verify that key business metrics remained consistent after transformation.
 
 ![Data Audit](images/data-audit-overview.png)
 
@@ -79,7 +80,7 @@ Power Query transformations included:
 - Removing hidden characters
 - Standardising text values
 - Validating numeric fields
-- Preserving legitimate return transactions
+- Preserving negative-value transactions, including credit-note activity and bad-debt adjustments
 - Preserving guest customer transactions with missing Customer IDs
 
 ![Power Query](images/power-query-transformations.png)
@@ -98,7 +99,7 @@ Additional analytical fields were created to support reporting and segmentation:
 
 ### Validation
 
-The cleaned dataset was reconciled against the raw dataset using automated validation checks including:
+The cleaned dataset was reconciled against the raw dataset using automated validation checks, including:
 
 - Row reconciliation
 - Column reconciliation
@@ -107,7 +108,7 @@ The cleaned dataset was reconciled against the raw dataset using automated valid
 - Duplicate assessment
 - Missing value assessment
 - Customer classification validation
-- Return validation
+- Negative-value transaction validation
 
 ![Query Dependencies](images/query-dependencies.png)
 
@@ -123,18 +124,18 @@ The validation process confirmed that the dataset was suitable for downstream an
 |--------|-------:|
 | Transaction Records | **743,486** |
 | Analysis Period | **2009–2011** |
-| Gross Revenue | **£13.41M** |
-| Gross Profit | **£5.39M** |
+| Net Revenue | **£13.41M** |
+| Net Profit | **£5.39M** |
 | Guest Customer Transactions Retained | **169,916** |
 | Business Metrics Reconciled | ✅ |
-| Return Transactions Preserved | ✅ |
+| Negative-Value Transactions Preserved | ✅ |
 | Duplicate Handling Validated | ✅ |
 
 ### Key Findings
 
-- Missing Customer IDs represented legitimate guest purchases rather than invalid records.
-- Negative revenue and profit values represented customer returns and were intentionally retained.
-- Business metrics were fully reconciled before and after transformation.
+- Missing Customer IDs were retained and treated as guest transactions rather than automatically classified as invalid records.
+- Negative revenue and profit values were retained to preserve credit-note activity and bad-debt adjustments in the dataset.
+- Business metrics were reconciled before and after transformation.
 - Data quality improvements were achieved through standardisation and feature engineering rather than deleting valid transactions.
 - A reusable Excel data quality framework was created for future ETL projects.
 
@@ -172,7 +173,7 @@ The validation process confirmed that the dataset was suitable for downstream an
 excel-data-quality-framework/
 │
 ├── data/
-│   └── raw_ecommerce_data - sample.csv
+│   ├── raw_ecommerce_data - sample.csv
 │   └── Cleaned_Data - sample.xlsx
 │
 ├── excel/
@@ -191,11 +192,14 @@ excel-data-quality-framework/
 │
 └── README.md
 ```
-- excel_cleaning_sample.xlsb: The Excel workbook containing the cleaning and validation process.
-- raw_ecommerce_data - sample.csv: The raw sample data.
-- Cleaned_Data - sample.xlsx: The cleaned output.
-- project_01_sales_dashboard.pbix: The Power BI dashboard.
-  
+
+### Key Files
+
+- `excel_cleaning_sample.xlsb`: The Excel workbook containing the cleaning and validation process.
+- `raw_ecommerce_data - sample.csv`: The raw sample data.
+- `Cleaned_Data - sample.xlsx`: The cleaned output.
+- `project_01_sales_dashboard.pbix`: The Power BI dashboard.
+
 ---
 
 ## Power BI Dashboard
