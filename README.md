@@ -82,6 +82,7 @@ Power Query transformations included:
 - Validating numeric fields
 - Preserving negative-value transactions, including credit-note activity and bad-debt adjustments
 - Preserving guest customer transactions with missing Customer IDs
+- **Text standardisation:** Applied Trim and Clean functions to standardise text fields. This resolved an inconsistent StockCode containing trailing whitespace, reducing distinct product identifiers from 4,873 to 4,872 without removing any transaction records.
 
 ![Power Query](images/power-query-transformations.png)
 
